@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-primary: #130D12;
+  --color-bg-secondary: #1D1018;
+  --color-card: #30121F;
+  --color-border: #512336;
+  --color-red-primary: #C52B4A;
+  --color-red-dark: #7D1833;
+  --color-rose-glow: #F16A83;
+  --color-text-primary: #F8E9ED;
+  --color-text-secondary: #CDBBC3;
+  --color-gold-detail: #E2B874;
+}
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-primary: #130D12;
+  --color-bg-secondary: #1D1018;
+  --color-card: #30121F;
+  --color-border: #512336;
+  --color-red-primary: #C52B4A;
+  --color-red-dark: #7D1833;
+  --color-rose-glow: #F16A83;
+  --color-text-primary: #F8E9ED;
+  --color-text-secondary: #CDBBC3;
+  --color-gold-detail: #E2B874;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    overflow-x: clip;
+    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 43, 74, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(241, 106, 131, 0.55);
+}
+
+/* Slow vinyl rotation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-slow {
+  animation: vinyl-spin 6s linear infinite;
+}
+
+/* Gentle breathing pulse for equalizer bars */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.65s ease-in-out 0.15s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-4 {
+  animation: eq-bar 0.8s ease-in-out 0.45s infinite;
+  transform-origin: bottom;
+}
+
+/* CTA primary shimmer sweep + breathing luminous glow (GPU-composited, keeps text sharp) */
+@keyframes cta-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  42% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cta-glow-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(241, 106, 131, 0.28)) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(241, 106, 131, 0.52)) brightness(1.06);
+  }
+}
+
+@keyframes cta-halo-expand {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.62;
+  }
+  70% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes cta-star-twinkle {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(241, 106, 131, 0.25));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(241, 106, 131, 0.55));
+    transform: scale(1.05);
+  }
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(248, 233, 237, 0.36) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: cta-shimmer-sweep 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.cta-halo-ring {
+  position: relative;
+}
+
+.cta-halo-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(241, 106, 131, 0.55);
+  animation: cta-halo-expand 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.cta-soft-pulse {
+  animation: cta-glow-breathe 2.6s ease-in-out infinite;
+}
+
+.cta-star-pulse {
+  animation: cta-star-twinkle 2.4s ease-in-out infinite;
+}
+
+.cta-star-pulse:hover,
+.cta-star-pulse:active {
+  animation-play-state: paused;
+}
+
+/* Continuous infinite photo gallery marquee */
+@keyframes infinite-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-infinite-marquee {
+  animation: infinite-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+/* 3D Chocolate gift box animations */
+@keyframes choco-box-wobble {
+  0% {
+    transform: rotateZ(0deg) scale(1);
+  }
+  18% {
+    transform: rotateZ(-4.5deg) scale(1.03, 0.97);
+  }
+  36% {
+    transform: rotateZ(4.5deg) scale(0.98, 1.03);
+  }
+  54% {
+    transform: rotateZ(-3deg) scale(1.02, 0.99);
+  }
+  72% {
+    transform: rotateZ(2.2deg) scale(1);
+  }
+  100% {
+    transform: rotateZ(0deg) scale(1);
+  }
+}
+
+@keyframes choco-heart-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@keyframes choco-sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.animate-choco-wobble {
+  animation: choco-box-wobble 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-choco-float {
+  animation: choco-heart-float 3.4s ease-in-out infinite;
+}
+
+.animate-choco-sparkle {
+  animation: choco-sparkle-twinkle 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4,
+  .cta-shimmer::after,
+  .cta-halo-ring::before,
+  .cta-soft-pulse,
+  .cta-star-pulse,
+  .animate-choco-wobble,
+  .animate-choco-float,
+  .animate-choco-sparkle {
+    animation: none !important;
+  }
+}
