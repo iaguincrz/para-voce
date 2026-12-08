@@ -155,23 +155,11 @@ export const personalizacao = {
 
   // --------------------------------------------------------------------------
   // 5. GALERIA DE FOTOS
-  // Substitua as imagens temporárias abaixo pelas fotos de vocês.
   // --------------------------------------------------------------------------
   galeria: {
     tituloSecao: 'Pequenos quadros de nós',
-    subtitulo:
-      'Algumas imagens de referência para você substituir facilmente pelas nossas fotos preferidas.',
+    subtitulo: 'Um registro especial nosso para guardar com carinho.',
     fotos: [
-      {
-        id: 'foto-1',
-        url: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_22.13.41_422cbe5b.jpeg',
-        alt: 'Print da primeira conversa em 21 de novembro às 16:40',
-        legenda:
-          'A primeira vez que mandei mensagem — não fazia ideia de que ia funcionar tão bem.',
-        detalhe: '21 de Novembro · 16:40',
-        formato: 'portrait',
-        enquadramento: 'contain',
-      },
       {
         id: 'foto-nos-1',
         url: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_21.54.36_e40f1e81.jpeg',
@@ -180,38 +168,6 @@ export const personalizacao = {
         detalhe: 'Nossa memória',
         formato: 'portrait',
         enquadramento: 'contain',
-      },
-      {
-        id: 'foto-2',
-        url: '/src/assets/images/moment_evening_walk_1795896406236.jpg',
-        alt: 'Caminho iluminado por pequenas luzes ao cair da tarde',
-        legenda: 'Caminhos que ficam mais bonitos quando a companhia é certa.',
-        detalhe: 'Foto ilustrativa · Entardecer',
-        formato: 'portrait',
-      },
-      {
-        id: 'foto-3',
-        url: '/src/assets/images/moment_stargazing_night_1795896405946.jpg',
-        alt: 'Céu estrelado sobre colina tranquila com uma pequena lanterna acesa',
-        legenda: 'Sob o mesmo céu, guardando vontades boas para o futuro.',
-        detalhe: 'Foto ilustrativa · Noite estrelada',
-        formato: 'landscape',
-      },
-      {
-        id: 'foto-4',
-        url: '/src/assets/images/moment_rainy_window_1795896406968.jpg',
-        alt: 'Luzes suaves refletidas através de gotas de chuva na janela',
-        legenda: 'Detalhes simples que lembram você.',
-        detalhe: 'Foto ilustrativa · Luzes na chuva',
-        formato: 'portrait',
-      },
-      {
-        id: 'foto-5',
-        url: '/src/assets/images/moment_delicate_flowers_1795896407896.jpg',
-        alt: 'Flores delicadas em tons rosados e lavanda sobre um caderno aberto',
-        legenda: 'Para cada página bonita que ainda vamos escrever.',
-        detalhe: 'Foto ilustrativa · Flores e notas',
-        formato: 'landscape',
       },
     ] as FotoGaleria[],
   },
